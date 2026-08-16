@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Quieres ser mi novia?</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Segoe UI', 'Trebuchet MS', sans-serif;
+    background: #0a0014;
+  }
+
+  body {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ---------- Fondo animado tipo videojuego (estrellas) ---------- */
+  #stars, #stars2, #stars3 {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+  }
+
+  .star {
+    position: absolute;
+    background: white;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: twinkle 2s infinite ease-in-out;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.4); }
+  }
+
+  #bg-gradient {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: linear-gradient(-45deg, #2b003d, #4a0072, #1a0033, #6a0080);
+    background-size: 400% 400%;
+    animation: gradientShift 12s ease infinite;
+    z-index: -1;
+  }
+
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* ---------- Contenedor principal ---------- */
+  .container {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 30px;
+    max-width: 600px;
+  }
+
+  h1 {
+    color: #fff;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    text-shadow: 0 0 10px #ff4dd8, 0 0 20px #ff4dd8, 0 0 40px #ff00c8;
+    animation: pulseGlow 1.8s ease-in-out infinite;
+    margin-bottom: 40px;
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { text-shadow: 0 0 10px #ff4dd8, 0 0 20px #ff4dd8, 0 0 40px #ff00c8; transform: scale(1); }
+    50% { text-shadow: 0 0 20px #ff8ef0, 0 0 40px #ff4dd8, 0 0 60px #ff00c8; transform: scale(1.03); }
+  }
+
+  .buttons {
+    position: relative;
+    display: flex;
+    gap: 120px;
+    justify-content: center;
+    align-items: center;
+    height: 100px;
+  }
+
+  #btnSi {
+    order: 1;
+  }
+
+  #btnNo {
+    order: 2;
+  }
+
+  button {
+    font-size: 1.3rem;
+    font-weight: bold;
+    padding: 18px 40px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+
+  #btnSi {
+    background: linear-gradient(135deg, #ff4dd8, #a800ff);
+    color: white;
+    box-shadow: 0 0 15px #ff4dd8, 0 0 30px #a800ff;
+  }
+
+  #btnSi:hover {
+    transform: scale(1.1);
+  }
+
+  #btnNo {
+    background: #333;
+    color: #ccc;
+  }
+
+  /* ---------- Pantalla del "SI" ---------- */
+  #yesScreen {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 10;
+    background: radial-gradient(circle at center, #2b003d, #000);
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  #yesScreen h2 {
+    color: #fff;
+    font-size: clamp(1.6rem, 4.5vw, 2.8rem);
+    text-shadow: 0 0 15px #00ffe0, 0 0 30px #00ffe0;
+    animation: levelUp 1s ease-out;
+    max-width: 700px;
+    padding: 20px;
+    z-index: 3;
+  }
+
+  @keyframes levelUp {
+    0% { transform: scale(0) rotate(-15deg); opacity: 0; }
+    60% { transform: scale(1.2) rotate(5deg); opacity: 1; }
+    100% { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: floatUp linear infinite;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) translateX(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-110vh) translateX(var(--drift)) scale(0.3); opacity: 0; }
+  }
+
+  .confetti {
+    position: absolute;
+    top: -10px;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0.8; }
+  }
+
+  .heart {
+    position: absolute;
+    color: #ff4dd8;
+    animation: floatUp linear infinite;
+    text-shadow: 0 0 10px #ff4dd8;
+  }
+
+  #scanline {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: repeating-linear-gradient(0deg, rgba(0,255,224,0.03) 0px, rgba(0,255,224,0.03) 1px, transparent 1px, transparent 3px);
+    pointer-events: none;
+    z-index: 4;
+  }
+</style>
+</head>
+<body>
+
+<div id="bg-gradient"></div>
+<div id="stars"></div>
+
+<div class="container" id="mainScreen">
+  <h1>¿Quieres ser mi novia?</h1>
+  <div class="buttons" id="buttonsWrap">
+    <button id="btnSi">Sí ❤️</button>
+    <button id="btnNo">No</button>
+  </div>
+</div>
+
+<div id="yesScreen">
+  <div id="scanline"></div>
+  <h2>GAME OVER para ti 😏<br>Te acabas de meter con un rarito de novio.<br>Ya no hay vuelta atrás. Nivel: ENAMORADO ❤️‍🔥</h2>
+</div>
+
+<script>
+  // ---------- Estrellas de fondo ----------
+  const starsContainer = document.getElementById('stars');
+  for (let i = 0; i < 80; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 3 + 1;
+    s.style.width = size + 'px';
+    s.style.height = size + 'px';
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.top = Math.random() * 100 + 'vh';
+    s.style.animationDelay = Math.random() * 2 + 's';
+    starsContainer.appendChild(s);
+  }
+
+  // ---------- Botón "No" huye ----------
+  const btnNo = document.getElementById('btnNo');
+  const wrap = document.getElementById('buttonsWrap');
+
+  function moveNoButton() {
+    const wrapRect = wrap.getBoundingClientRect();
+    const btnRect = btnNo.getBoundingClientRect();
+
+    const maxX = window.innerWidth - btnRect.width - 20;
+    const maxY = window.innerHeight - btnRect.height - 20;
+
+    const randX = Math.random() * maxX;
+    const randY = Math.random() * maxY;
+
+    btnNo.style.position = 'fixed';
+    btnNo.style.left = randX + 'px';
+    btnNo.style.top = randY + 'px';
+  }
+
+  btnNo.addEventListener('mouseenter', moveNoButton);
+  btnNo.addEventListener('click', function(e) {
+    e.preventDefault();
+    moveNoButton();
+  });
+  btnNo.addEventListener('touchstart', function(e) {
+    e.preventDefault();
+    moveNoButton();
+  });
+
+  // ---------- Botón "Sí" ----------
+  const btnSi = document.getElementById('btnSi');
+  const mainScreen = document.getElementById('mainScreen');
+  const yesScreen = document.getElementById('yesScreen');
+
+  btnSi.addEventListener('click', function() {
+    mainScreen.style.display = 'none';
+    yesScreen.style.display = 'flex';
+    launchCelebration();
+  });
+
+  function launchCelebration() {
+    const colors = ['#ff4dd8', '#00ffe0', '#a800ff', '#ffe600', '#ff8e3c'];
+
+    // Confetti
+    setInterval(() => {
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.width = (Math.random() * 8 + 6) + 'px';
+      c.style.height = (Math.random() * 8 + 6) + 'px';
+      c.style.background = colors[Math.floor(Math.random() * colors.length)];
+      c.style.animationDuration = (Math.random() * 2 + 2) + 's';
+      yesScreen.appendChild(c);
+      setTimeout(() => c.remove(), 4000);
+    }, 120);
+
+    // Particles / hearts flotando
+    setInterval(() => {
+      const h = document.createElement('div');
+      h.className = 'heart';
+      h.textContent = '❤';
+      h.style.left = Math.random() * 100 + 'vw';
+      h.style.bottom = '-30px';
+      h.style.fontSize = (Math.random() * 20 + 14) + 'px';
+      h.style.setProperty('--drift', (Math.random() * 200 - 100) + 'px');
+      h.style.animationDuration = (Math.random() * 3 + 3) + 's';
+      yesScreen.appendChild(h);
+      setTimeout(() => h.remove(), 6500);
+    }, 200);
+
+    // Glow particles
+    setInterval(() => {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const size = Math.random() * 10 + 4;
+      p.style.width = size + 'px';
+      p.style.height = size + 'px';
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.bottom = '-20px';
+      p.style.background = colors[Math.floor(Math.random() * colors.length)];
+      p.style.boxShadow = `0 0 10px ${colors[Math.floor(Math.random() * colors.length)]}`;
+      p.style.setProperty('--drift', (Math.random() * 150 - 75) + 'px');
+      p.style.animationDuration = (Math.random() * 2 + 2) + 's';
+      yesScreen.appendChild(p);
+      setTimeout(() => p.remove(), 5000);
+    }, 100);
+  }
+</script>
+
+</body>
+</html>
